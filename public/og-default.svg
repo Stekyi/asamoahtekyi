@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f5f0"/>
+  <path d="M780 0h420v630H780z" fill="#153d39"/>
+  <circle cx="1000" cy="315" r="160" fill="none" stroke="#c1845a" stroke-width="2"/>
+  <circle cx="1000" cy="315" r="118" fill="none" stroke="#d7e1d8" stroke-opacity=".55"/>
+  <path d="M840 315h320M1000 155v320M886 201l228 228M1114 201 886 429" stroke="#d7e1d8" stroke-opacity=".35"/>
+  <text x="88" y="235" fill="#153d39" font-family="Georgia,serif" font-size="58">Samuel Asamoah Tekyi</text>
+  <text x="90" y="300" fill="#4a625e" font-family="Arial,sans-serif" font-size="28">Researcher &amp; practitioner</text>
+  <text x="90" y="358" fill="#4a625e" font-family="Arial,sans-serif" font-size="24">Data science · AI governance · intelligent systems</text>
+</svg>

@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pathFor } from "../../lib/site";
+
+export async function getStaticPaths() {
+  return (await getCollection("projects")).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, year, status, area, methods, technologies, outcomes, organisation, github, paper, demo, pdf, doi } = project.data;
+---
+<BaseLayout title={title} description={project.data.summary}>
+  <article class="detail-page shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={pathFor("/")}>Home</a><span>/</span><a href={pathFor("/projects/")}>Projects</a><span>/</span><span aria-current="page">{title}</span></nav>
+    <header class="detail-header"><span class="eyebrow">{area}</span><h1>{title}</h1><p class="detail-lede">{project.data.summary}</p><div class="detail-meta"><span>{status}</span>{year && <span>{year}</span>}{organisation && <span>{organisation}</span>}</div></header>
+    <div class="detail-content-grid"><div class="prose"><Content /></div><aside class="detail-aside">{methods.length > 0 && <div><span class="eyebrow">Methods</span><ul>{methods.map((method) => <li>{method}</li>)}</ul></div>}{technologies.length > 0 && <div><span class="eyebrow">Technologies</span><div class="tag-list">{technologies.map((technology) => <span class="tag">{technology}</span>)}</div></div>}{outcomes.length > 0 && <div><span class="eyebrow">Outcomes / context</span><ul>{outcomes.map((outcome) => <li>{outcome}</li>)}</ul></div>}<div class="detail-resources"><span class="eyebrow">Related resources</span>{github && <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}{paper && <a href={paper} target="_blank" rel="noopener noreferrer">Paper ↗</a>}{demo && <a href={demo} target="_blank" rel="noopener noreferrer">Demo ↗</a>}{pdf && <a href={pathFor(pdf)} target="_blank" rel="noopener noreferrer">PDF ↗</a>}{doi && <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer">DOI ↗</a>}{!github && !paper && !demo && !pdf && !doi && <p class="small-note">No public project links supplied.</p>}</div></aside></div>
+    <a class="text-link back-link" href={pathFor("/projects/")}>← Back to projects</a>
+  </article>
+</BaseLayout>

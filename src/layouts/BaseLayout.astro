@@ -1,0 +1,63 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { basePath, description as defaultDescription, name, pathFor, siteUrl } from "../lib/site";
+import "../styles/global.css";
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title = name, description = defaultDescription, image, type = "website", schema, noindex = false } = Astro.props;
+const pageTitle = title === name ? `${name} · Research & Practice` : `${title} · ${name}`;
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, "/"), siteUrl).toString();
+const imageUrl = image ? new URL(image.startsWith("/") ? `${basePath}${image}` : image, siteUrl).toString() : new URL(`${basePath}/og-default.svg`, siteUrl).toString();
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name,
+  url: siteUrl,
+  jobTitle: "Data Engineer and MSc Data Science Researcher",
+  sameAs: [
+    "https://orcid.org/0009-0007-7410-3618",
+    "https://www.linkedin.com/in/asamoahtekyi/",
+    "https://github.com/Stekyi"
+  ],
+  knowsAbout: ["Data science", "Machine learning", "AI governance", "Data engineering", "Digital twins"]
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={pathFor("/favicon.svg")} />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema ?? personSchema)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

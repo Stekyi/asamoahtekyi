@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { pathFor } from "../lib/site";
+import cv from "../content/pages/cv.json";
+---
+<BaseLayout title="Curriculum Vitae" description="Download research and data-engineering CV versions for Samuel Asamoah Tekyi.">
+  <section class="page-hero shell"><span class="eyebrow">Curriculum vitae</span><h1>A record of work,<br /><em>learning and direction.</em></h1><p>Choose the CV that best fits your context. The supplied documents include personal contact details; opening or downloading them shares that information.</p></section>
+  <section class="section section-tint"><div class="shell"><SectionHeading eyebrow="CV downloads" title="Two versions, one evolving profile" intro="These are the original files supplied for this site, not rewritten or independently verified." />
+    <div class="cv-grid">
+      <article class="cv-card"><span class="cv-index">01 / Research & AI Governance</span><h3>Data Science, Applied ML & AI Governance CV</h3><p>Emphasises MSc research, applied machine learning, AI governance and the data systems experience that informs the research direction.</p><div class="cv-actions"><a class="button button-dark" href={pathFor(cv.researchCv)} target="_blank" rel="noopener">View CV ↗</a><a class="text-link" href={pathFor(cv.researchCv)} download>Download PDF ↓</a></div></article>
+      <article class="cv-card"><span class="cv-index">02 / Data & Engineering</span><h3>Data Engineering & Systems CV</h3><p>Emphasises SQL, data engineering, analytics platforms, operational systems and applied data-science projects.</p><div class="cv-actions"><a class="button button-dark" href={pathFor(cv.engineeringCv)} target="_blank" rel="noopener">View CV ↗</a><a class="text-link" href={pathFor(cv.engineeringCv)} download>Download PDF ↓</a></div></article>
+    </div>
+    <p class="small-note">A more focused research CV can be added later. Phone and personal email are contained within the downloadable CV PDFs and are not repeated across this site.</p>
+  </div></section>
+  <section class="section shell"><SectionHeading eyebrow="Profile" title="A researcher-practitioner in development" intro="Current work combines MSc research into data-driven resource control with a decade of engineering and programme delivery experience. AI governance is an emerging research interest, not a claim of established specialist research output." /><div class="section-action"><a class="text-link" href={pathFor("/about/")}>Read the longer story ↗</a><a class="text-link" href={pathFor("/credentials/")}>View credentials ↗</a></div></section>
+</BaseLayout>

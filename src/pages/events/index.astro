@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { pathFor } from "../../lib/site";
+
+const events = (await getCollection("events", ({ data }) => data.status === "published"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BaseLayout title="Events & engagement" description="Selected events and public engagements involving Samuel Asamoah Tekyi.">
+  <section class="page-hero shell">
+    <span class="eyebrow">Events & engagement</span>
+    <h1>Conversations,<br /><em>communities and practice.</em></h1>
+    <p>A small record of recent events and public-facing work. Photos are shared only when appropriate and with permission.</p>
+  </section>
+  <section class="section section-tint">
+    <div class="shell">
+      <SectionHeading eyebrow="Recent events" title={events.length ? "A record of participation" : "Event notes will appear here"} intro="Only published events are shown. Event photos are public files uploaded through the editorial CMS." />
+      {events.length ? <div class="event-list">
+        {events.map(({ data }) => <article class="event-card">
+          <header class="event-card-header">
+            <div><time datetime={data.date.toISOString()}>{data.date.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" })}</time>{data.location && <span class="event-location">{data.location}</span>}</div>
+            <h2>{data.title}</h2>
+            <p>{data.summary}</p>
+          </header>
+          {data.photos.length > 0 && <div class="event-gallery">
+            {data.photos.map((photo) => <figure>
+              <img src={pathFor(photo.image)} alt={photo.alt} loading="lazy" />
+              {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            </figure>)}
+          </div>}
+        </article>)}
+      </div> : <div class="empty-note empty-wide">
+        <span class="empty-mark">✳</span>
+        <div><span class="eyebrow">Editorial space</span><h3>No events have been published yet.</h3><p>Add an event and its public photos in the CMS; save it as a draft until it is ready to share.</p><a class="button button-dark" href={pathFor("/admin/")}>Open editorial admin <span aria-hidden="true">↗</span></a></div>
+      </div>}
+    </div>
+  </section>
+</BaseLayout>

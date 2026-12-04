@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+const projects = await getCollection("projects");
+---
+<BaseLayout title="Research & technical projects" description="Selected machine-learning, data engineering, banking systems and digital-infrastructure work by Samuel Asamoah Tekyi.">
+  <section class="page-hero shell"><span class="eyebrow">Selected work</span><h1>Research questions<br /><em>meet operational systems.</em></h1><p>A project record spanning ongoing MSc research, academic prototypes and professional systems and programme delivery. Summaries are based on supplied CVs and omit confidential details.</p></section>
+  <section class="section section-tint"><div class="shell"><SectionHeading eyebrow="Projects" title={`${projects.length} projects · across research and practice`} intro="Work is grouped as evidence of practice, not presented as a list of independent publications or endorsements." /><div class="project-grid project-grid-all">{projects.map(({ id, data }) => <ProjectCard slug={id} title={data.title} year={data.year} status={data.status} summary={data.summary} area={data.area} technologies={data.technologies} featured={data.featured} />)}</div></div></section>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import { pathFor } from "../lib/site";
+interface Props {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  date?: Date;
+  category?: string;
+  abstract?: string;
+}
+const { slug, title, subtitle, date, category, abstract } = Astro.props;
+const dateLabel = date ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(date) : "Research note";
+---
+<article class="article-card">
+  <div class="card-meta"><span>{category ?? "Research note"}</span><time datetime={date?.toISOString()}>{dateLabel}</time></div>
+  <h3><a href={pathFor(`/articles/${slug}/`)}>{title}</a></h3>
+  {subtitle && <p class="article-subtitle">{subtitle}</p>}
+  {abstract && <p>{abstract}</p>}
+  <a class="text-link" href={pathFor(`/articles/${slug}/`)}>Read article <span aria-hidden="true">↗</span></a>
+</article>

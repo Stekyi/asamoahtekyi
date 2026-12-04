@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "asamoahtekyi-decap-oauth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "head_sampling_rate": 1
+    }
+  },
+  "vars": {
+    "ALLOWED_SITE_ORIGINS": "https://stekyi.github.io,http://localhost:4321",
+    "GITHUB_OAUTH_ID": "Ov23libUPnD8uvxHhCR9",
+    "GITHUB_OAUTH_SECRET": "f5fc5f2ca6485d9d8e3e9553ac5536e0941d06e5"
+  }
+}

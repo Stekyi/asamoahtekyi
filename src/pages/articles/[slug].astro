@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pathFor, name, siteUrl } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", ({ data }) => data.status === "published");
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, subtitle, date, updated, abstract, category, tags, references, cover, coverAlt } = article.data;
+const readingTime = Math.max(1, Math.ceil((article.body?.trim().split(/\s+/).length ?? 0) / 220));
+const canonical = new URL(pathFor(`/articles/${article.id}/`), "https://Stekyi.github.io").toString();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description: abstract,
+  datePublished: date?.toISOString(),
+  dateModified: updated?.toISOString() ?? date?.toISOString(),
+  author: { "@type": "Person", name, url: siteUrl },
+  mainEntityOfPage: canonical,
+  keywords: tags.join(", ")
+};
+---
+<BaseLayout title={title} description={abstract ?? subtitle ?? title} image={cover} type="article" schema={schema}>
+  <article class="article-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={pathFor("/")}>Home</a><span>/</span><a href={pathFor("/articles/")}>Articles</a><span>/</span><span aria-current="page">{title}</span></nav>
+    <header class="article-header">
+      <span class="eyebrow">{category ?? "Research note"} · {readingTime} min read</span>
+      <h1>{title}</h1>
+      {subtitle && <p class="article-deck">{subtitle}</p>}
+      <div class="article-byline"><span>By {article.data.author}</span>{date && <time datetime={date.toISOString()}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(date)}</time>}{updated && <span>Updated {new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(updated)}</span>}</div>
+      {abstract && <p class="article-abstract">{abstract}</p>}
+      {tags.length > 0 && <div class="tag-list">{tags.map((tag) => <span class="tag">{tag}</span>)}</div>}
+      {cover && <figure class="article-cover"><img src={pathFor(cover)} alt={coverAlt ?? `Illustration for “${title}”`} /><figcaption>{coverAlt ?? title}</figcaption></figure>}
+    </header>
+    <div class="article-layout">
+      <div class="prose"><Content />{references.length > 0 && <section class="references"><h2>References</h2><ol>{references.map((reference) => <li>{reference.url ? <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.label} ↗</a> : reference.label}</li>)}</ol></section>}</div>
+      <aside class="article-aside"><span class="eyebrow">On this page</span><a href={pathFor("/research/")}>Related research ↗</a><a href={pathFor("/projects/")}>Projects ↗</a><a href="https://orcid.org/0009-0007-7410-3618" target="_blank" rel="me noopener noreferrer">ORCID ↗</a></aside>
+    </div>
+  </article>
+  <section class="article-end"><div class="shell"><span class="eyebrow">Continue exploring</span><div><a href={pathFor("/articles/")}>All writing ↗</a><a href={pathFor("/research/")}>Research ↗</a><a href={pathFor("/contact/")}>Contact ↗</a></div></div></section>
+</BaseLayout>

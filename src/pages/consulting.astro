@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import consulting from "../content/pages/consulting.json";
+import { pathFor } from "../lib/site";
+---
+<BaseLayout title="Consulting & advisory" description="Selected research, data and technical advisory capabilities grounded in the professional experience of Samuel Asamoah Tekyi.">
+  <section class="page-hero shell"><span class="eyebrow">Consulting · advisory · technical work</span><h1>Where technical systems,<br /><em>data and governance meet.</em></h1><p>Selected collaborations drawing on practical experience in data engineering, analytics, machine-learning prototypes and digital programme delivery — with clear scope and honest limits.</p><a class="button button-dark" href={pathFor("/contact/")}>Discuss a project <span aria-hidden="true">↗</span></a></section>
+  <section class="section section-tint"><div class="shell"><SectionHeading eyebrow="Areas of contribution" title="Work grounded in practice" intro="The goal is useful, proportionate work — not a list of unsupported specialist claims." /><div class="service-grid">{consulting.services.map((service, index) => <article class="service-card"><span class="interest-number">{String(index + 1).padStart(2, "0")}</span><h3>{service.title}</h3><p>{service.description}</p></article>)}</div></div></section>
+  <section class="section shell"><div class="consulting-note"><span class="eyebrow">A note on scope</span><h2>Careful work begins with an honest account of what is known.</h2><p>AI governance is an active area of learning and research interest. I can support exploratory readiness conversations and practical documentation, while formal legal interpretation, audits or high-assurance assessments should involve appropriately qualified specialists. Client, employer and banking-confidential information is not shared.</p></div><div class="availability"><div><span class="eyebrow">Availability</span><h2>Selected collaborations</h2><p>Available for selected research collaborations, advisory work, consulting engagements, speaking, workshops and technical projects.</p></div><a class="button button-dark" href={pathFor("/contact/")}>Discuss a project <span aria-hidden="true">↗</span></a></div></section>
+</BaseLayout>

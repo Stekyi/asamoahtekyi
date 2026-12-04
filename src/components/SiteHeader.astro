@@ -1,0 +1,42 @@
+---
+import { pathFor, name } from "../lib/site";
+const links = [
+  { label: "Research", href: "/research/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Events", href: "/events/" },
+  { label: "Writing", href: "/articles/" },
+  { label: "About", href: "/about/" },
+  { label: "CV", href: "/cv/" }
+];
+const current = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href={pathFor("/")} aria-label={`${name} — home`}>
+      <span class="wordmark-mark" aria-hidden="true">ST</span>
+      <span class="wordmark-name">Samuel Asamoah Tekyi</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Toggle navigation</span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      {links.map((item) => {
+        const href = pathFor(item.href);
+        const selected = current === href.replace(/\/+$/, "");
+        return <a href={href} aria-current={selected ? "page" : undefined}>{item.label}</a>;
+      })}
+      <a class="nav-contact" href={pathFor("/contact/")}>Get in touch <span aria-hidden="true">↗</span></a>
+      <a class="header-orcid" href="https://orcid.org/0009-0007-7410-3618" target="_blank" rel="me noopener noreferrer" aria-label="ORCID profile, opens in a new tab"><span class="orcid-mark" aria-hidden="true">iD</span><span>ORCID</span></a>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#primary-nav");
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    nav?.classList.toggle("is-open", !expanded);
+  });
+</script>

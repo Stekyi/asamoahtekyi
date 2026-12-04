@@ -1,0 +1,30 @@
+---
+import { pathFor, externalProfiles, links, name } from "../lib/site";
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <a class="wordmark footer-wordmark" href={pathFor("/")}>
+        <span class="wordmark-mark" aria-hidden="true">ST</span>
+        <span class="wordmark-name">{name}</span>
+      </a>
+      <p>Research and practice across data science, intelligent systems and AI governance.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href={pathFor("/research/")}>Research</a>
+      <a href={pathFor("/articles/")}>Writing</a>
+      <a href={pathFor("/collaboration/")}>Collaborate</a>
+      <a href={pathFor("/credentials/")}>Credentials</a>
+    </nav>
+    <div class="footer-social">
+      <span class="eyebrow">Find me elsewhere</span>
+      {externalProfiles.map((profile) => <a href={profile.href} target="_blank" rel="me noopener noreferrer">{profile.label}<span aria-hidden="true"> ↗</span></a>)}
+      <a href={`mailto:${links.email}`}>Email <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© {new Date().getFullYear()} {name}</span>
+    <span>Personal site · Bielefeld, Germany</span>
+    <a href={pathFor("/admin/")}>Editorial admin</a>
+  </div>
+</footer>

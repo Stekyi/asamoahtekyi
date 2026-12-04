@@ -1,0 +1,24 @@
+---
+import { pathFor } from "../lib/site";
+interface Props {
+  slug: string;
+  title: string;
+  year?: string;
+  status: string;
+  summary: string;
+  area: string;
+  technologies?: string[];
+  featured?: boolean;
+}
+const { slug, title, year, status, summary, area, technologies = [], featured = false } = Astro.props;
+---
+<article class={`project-card${featured ? " project-card-featured" : ""}`}>
+  <div class="card-meta"><span>{area}</span><span>{year}</span></div>
+  <h3><a href={pathFor(`/projects/${slug}/`)}>{title}</a></h3>
+  <p>{summary}</p>
+  <div class="card-bottom">
+    <div class="tag-list">{technologies.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}</div>
+    <a class="text-link" href={pathFor(`/projects/${slug}/`)}>Explore project <span aria-hidden="true">↗</span></a>
+  </div>
+  <span class="status-note">{status}</span>
+</article>

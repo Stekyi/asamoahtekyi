@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { getCollection } from "astro:content";
+import { pathFor } from "../../lib/site";
+const articles = (await getCollection("articles", ({ data }) => data.status === "published"))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+---
+<BaseLayout title="Articles & research notes" description="Research commentary, technical notes and reflections by Samuel Asamoah Tekyi.">
+  <section class="page-hero shell"><span class="eyebrow">Articles · research notes · commentary</span><h1>Writing in public,<br /><em>thinking in progress.</em></h1><p>Notes at the intersection of data systems, machine learning and governance. Articles are added as the questions and evidence develop.</p></section>
+  <section class="section section-tint"><div class="shell"><SectionHeading eyebrow="The writing desk" title={articles.length ? "Published writing" : "The first note is still taking shape"} intro={articles.length ? "Research notes and commentary, with sources and context." : "No articles have been published yet. Three starter outlines are available in the editorial admin as unpublished draft examples; they are not public articles."} />
+    {articles.length ? <div class="article-grid">{articles.map(({ id, data }) => <ArticleCard slug={id} title={data.title} subtitle={data.subtitle} date={data.date} category={data.category} abstract={data.abstract} />)}</div> : <div class="empty-note empty-wide"><span class="empty-mark">✳</span><div><span class="eyebrow">Editorial space</span><h3>Drafts stay drafts until you publish them.</h3><p>Use the site’s Git-backed editorial area to create a note, add references and publish when it is ready. Draft starter files are not included in the public build.</p><a class="button button-dark" href={pathFor("/admin/")}>Open editorial admin <span aria-hidden="true">↗</span></a></div></div>}
+  </div></section>
+</BaseLayout>

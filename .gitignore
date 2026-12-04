@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars*
+prompt
+prompts/
+*.pdf
+!public/downloads/*.pdf

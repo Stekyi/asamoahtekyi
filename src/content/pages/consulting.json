@@ -1,0 +1,8 @@
+{
+  "services": [
+    { "title": "Data & analytics foundations", "description": "Data modelling, SQL/PLSQL, ETL/ELT, dbt workflows, data quality and reporting grounded in practical delivery experience." },
+    { "title": "Applied machine-learning prototypes", "description": "Early-stage ranking, classification, NLP and retrieval-augmented generation prototypes, with clear scope and evidence." },
+    { "title": "AI governance readiness", "description": "Research-informed discussion of AI governance frameworks, risk mapping, documentation and responsible deployment processes." },
+    { "title": "Digital transformation delivery", "description": "Technical programme design, implementation coordination and data-informed operational workflows." }
+  ]
+}

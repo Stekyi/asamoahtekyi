@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pathFor } from "../../lib/site";
+export async function getStaticPaths() {
+  return (await getCollection("publications")).map((publication) => ({ params: { slug: publication.id }, props: { publication } }));
+}
+const { publication } = Astro.props;
+const item = publication.data;
+const citation = item.citation ?? `${item.authors.join(", ")}${item.year ? ` (${item.year})` : ""}. “${item.title}.”${item.venue ? ` ${item.venue}.` : ""} [${item.status}]`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: item.title,
+  author: item.authors.map((author) => ({ "@type": "Person", name: author })),
+  datePublished: item.year ? `${item.year}` : undefined,
+  isPartOf: item.venue ? { "@type": "Periodical", name: item.venue } : undefined,
+  identifier: item.doi ? `https://doi.org/${item.doi}` : undefined
+};
+---
+<BaseLayout title={item.title} description={item.abstract ?? `${item.type}: ${item.title}. Status: ${item.status}.`} schema={schema}>
+  <article class="detail-page shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={pathFor("/")}>Home</a><span>/</span><a href={pathFor("/research/")}>Research</a><span>/</span><span aria-current="page">Output record</span></nav>
+    <header class="detail-header"><span class="eyebrow">{item.type} · {item.status}</span><h1>{item.title}</h1><p class="detail-lede">{item.authors.join(", ")}{item.year ? ` · ${item.year}` : ""}{item.venue ? ` · ${item.venue}` : ""}</p></header>
+    <div class="publication-record"><div><span class="eyebrow">Abstract / description</span><p>{item.abstract ?? "No abstract has been added."}</p>{item.keywords.length > 0 && <div class="tag-list">{item.keywords.map((keyword) => <span class="tag">{keyword}</span>)}</div>}</div><aside><span class="eyebrow">Citation</span><p class="citation">{citation}</p>{item.doi && <a href={`https://doi.org/${item.doi}`} target="_blank" rel="noopener noreferrer">DOI ↗</a>}{item.pdf && <a href={pathFor(item.pdf)} target="_blank" rel="noopener noreferrer">PDF ↗</a>}{item.preprint && <a href={item.preprint} target="_blank" rel="noopener noreferrer">Preprint ↗</a>}{item.github && <a href={item.github} target="_blank" rel="noopener noreferrer">Research code ↗</a>}{item.bibtex && <><span class="eyebrow bibtex-label">BibTeX</span><pre class="bibtex"><code>{item.bibtex}</code></pre><button class="copy-button" type="button" data-copy={item.bibtex}>Copy BibTeX</button></>}</aside></div>
+  </article>
+</BaseLayout>
+<script>
+  document.querySelector<HTMLButtonElement>(".copy-button")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    await navigator.clipboard.writeText(button.dataset.copy ?? "");
+    button.textContent = "Copied";
+  });
+</script>

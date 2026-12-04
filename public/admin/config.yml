@@ -1,0 +1,158 @@
+backend:
+  name: github
+  repo: Stekyi/asamoahtekyi
+  branch: main
+  base_url: https://asamoahtekyi-decap-oauth.samuel-asamoah-tekyi.workers.dev
+  auth_endpoint: /auth
+  squash_merges: true
+
+site_url: https://Stekyi.github.io/asamoahtekyi
+display_url: https://Stekyi.github.io/asamoahtekyi
+logo_url: https://Stekyi.github.io/asamoahtekyi/favicon.svg
+publish_mode: editorial_workflow
+media_folder: public/uploads
+public_folder: /uploads
+locale: en
+
+collections:
+  - name: articles
+    label: Articles & Research Notes
+    folder: src/content/articles
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: articles/{{slug}}/
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Subtitle, name: subtitle, widget: string, required: false }
+      - { label: Publication date, name: date, widget: datetime, required: false }
+      - { label: Updated date, name: updated, widget: datetime, required: false }
+      - { label: Author, name: author, widget: string, default: "Samuel Asamoah Tekyi" }
+      - { label: Type, name: type, widget: string, default: "Research note" }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Abstract, name: abstract, widget: text, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Cover image description, name: coverAlt, widget: string, required: false }
+      - label: References
+        name: references
+        widget: list
+        required: false
+        fields:
+          - { label: Reference, name: label, widget: string }
+          - { label: URL, name: url, widget: string, required: false }
+      - { label: Status, name: status, widget: select, options: [draft, published], default: draft }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: projects
+    label: Research & Technical Projects
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Year, name: year, widget: string, required: false }
+      - { label: Status, name: status, widget: string, default: "In progress" }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Research area, name: area, widget: string }
+      - { label: Methods, name: methods, widget: list, required: false }
+      - { label: Technologies, name: technologies, widget: list, required: false }
+      - { label: Outcomes, name: outcomes, widget: list, required: false }
+      - { label: Organisation, name: organisation, widget: string, required: false }
+      - { label: GitHub URL, name: github, widget: string, required: false }
+      - { label: Paper URL, name: paper, widget: string, required: false }
+      - { label: Demo URL, name: demo, widget: string, required: false }
+      - { label: PDF, name: pdf, widget: string, required: false }
+      - { label: DOI, name: doi, widget: string, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: publications
+    label: Publications & Research Outputs
+    folder: src/content/publications
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Year, name: year, widget: number, required: false }
+      - { label: Venue, name: venue, widget: string, required: false }
+      - { label: Abstract, name: abstract, widget: text, required: false }
+      - { label: Keywords, name: keywords, widget: list, required: false }
+      - { label: Output type, name: type, widget: string, default: "Working paper" }
+      - { label: Status, name: status, widget: string, default: "In preparation" }
+      - { label: DOI, name: doi, widget: string, required: false }
+      - { label: PDF, name: pdf, widget: string, required: false }
+      - { label: Preprint URL, name: preprint, widget: string, required: false }
+      - { label: GitHub URL, name: github, widget: string, required: false }
+      - { label: Citation, name: citation, widget: text, required: false }
+      - { label: BibTeX, name: bibtex, widget: text, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: credentials
+    label: Credentials
+    folder: src/content/credentials
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Issuer, name: issuer, widget: string, required: false }
+      - { label: Year, name: year, widget: number, required: false }
+      - { label: Category, name: category, widget: select, options: ["AI Governance", "Data Science", "Machine Learning", "Cloud", "Data Engineering", "Programming", "Project Management", "Other"] }
+      - { label: Credential ID, name: credentialId, widget: string, required: false }
+      - { label: Verification URL, name: verificationUrl, widget: string, required: false }
+      - { label: Skills, name: skills, widget: list, required: false }
+      - { label: Expiry, name: expiry, widget: string, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: events
+    label: Events & Engagement
+    folder: src/content/events
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Event, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Summary, name: summary, widget: text }
+      - label: Public photos
+        name: photos
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image }
+          - { label: Alternative text, name: alt, widget: string }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Status, name: status, widget: select, options: [draft, published], default: draft }
+
+  - name: pages
+    label: Site pages
+    files:
+      - label: CV downloads
+        name: cv
+        file: src/content/pages/cv.json
+        fields:
+          - { label: Research & AI Governance CV, name: researchCv, widget: file, media_folder: /public/downloads, public_folder: /downloads }
+          - { label: Data Engineering & Systems CV, name: engineeringCv, widget: file, media_folder: /public/downloads, public_folder: /downloads }
+      - label: Biography
+        name: biography
+        file: src/content/pages/biography.json
+        fields:
+          - { label: Short biography, name: short, widget: text }
+          - { label: Long biography (separate paragraphs with a blank line), name: long, widget: text }
+      - label: Consulting services
+        name: consulting
+        file: src/content/pages/consulting.json
+        fields:
+          - { label: Services, name: services, widget: list, fields: [{ label: Service, name: title, widget: string }, { label: Description, name: description, widget: text }] }

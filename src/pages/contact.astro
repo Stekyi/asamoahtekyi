@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { links, externalProfiles, pathFor } from "../lib/site";
+---
+<BaseLayout title="Contact" description="Contact Samuel Asamoah Tekyi about research collaboration, consulting, speaking, fellowships or technical projects.">
+  <section class="page-hero shell"><span class="eyebrow">Contact</span><h1>Start with a question.<br /><em>Build from there.</em></h1><p>For research collaboration, consulting, speaking, fellowship opportunities or a related technical project, email is the most direct route.</p><a class="button button-dark" href={`mailto:${links.email}?subject=Research%20or%20collaboration%20enquiry`}>Email Samuel <span aria-hidden="true">↗</span></a></section>
+  <section class="section section-tint"><div class="shell contact-grid"><div><SectionHeading eyebrow="Get in touch" title="A useful first message" /><p>It helps to include a little context: the question or opportunity, the kind of contribution you have in mind, and any relevant timeline.</p><p>I am particularly interested in conversations related to data science, data systems, applied machine learning, digital twins, AI governance and digital inclusion.</p><a class="email-address" href={`mailto:${links.email}`}>{links.email} <span aria-hidden="true">↗</span></a></div><aside class="contact-card"><span class="eyebrow">Elsewhere online</span>{externalProfiles.map((profile) => <a href={profile.href} target="_blank" rel="me noopener noreferrer">{profile.label}<span aria-hidden="true">↗</span></a>)}<a href={pathFor("/cv/")}>Curriculum vitae <span aria-hidden="true">↗</span></a><a href={pathFor("/research/")}>Research overview <span aria-hidden="true">↗</span></a></aside></div></section>
+</BaseLayout>

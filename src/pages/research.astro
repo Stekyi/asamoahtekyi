@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { getCollection } from "astro:content";
+import { pathFor } from "../lib/site";
+const publications = await getCollection("publications");
+const schemas = [
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://Stekyi.github.io/asamoahtekyi/" }, { "@type": "ListItem", position: 2, name: "Research", item: "https://Stekyi.github.io/asamoahtekyi/research/" }] }
+];
+---
+<BaseLayout title="Research & outputs" description="Current MSc research, research questions and scholarly outputs from Samuel Asamoah Tekyi." schema={schemas}>
+  <section class="page-hero shell">
+    <span class="eyebrow">Research & outputs</span>
+    <h1>Technical questions,<br /><em>institutional consequences.</em></h1>
+    <p>My research develops from hands-on data systems work into applied machine learning and socio-technical questions about how institutions design and govern intelligent systems.</p>
+    <a class="profile-link" href="https://orcid.org/0009-0007-7410-3618" target="_blank" rel="me noopener noreferrer"><span class="orcid-mark">iD</span> ORCID iD · 0009-0007-7410-3618 ↗</a>
+  </section>
+  <section class="section section-tint">
+    <div class="shell">
+      <SectionHeading eyebrow="Current research · ongoing" title="Learning Resource Control Rules from Data for Digital Twin Integration" intro="MSc Data Science research at the University of Applied Sciences and Arts Bielefeld (HSBI)." />
+      <div class="research-detail-grid">
+        <article class="research-summary">
+          <span class="status-pill">Ongoing</span>
+          <p>Reconstruct queue states from shop-floor event logs and learn worker/resource dispatch policies using ranking models such as LightGBM and XGBoost. The supplied CV reports Top-3 accuracy above 80%.</p>
+          <p>This work is part of an MSc thesis on learning control rules for digital-twin integration. The CV notes that a related work was co-authored for submission to the 2026 Winter Simulation Conference; no acceptance or publication is claimed.</p>
+          <a class="text-link" href={pathFor("/projects/dispatch-policy/")}>View project details <span aria-hidden="true">↗</span></a>
+        </article>
+        <dl class="research-facts">
+          <div><dt>Research area</dt><dd>Machine learning · Decision systems · Digital twins</dd></div>
+          <div><dt>Methods</dt><dd>Event-log reconstruction · Learning-to-rank</dd></div>
+          <div><dt>Question</dt><dd>How can operational data support effective resource-control policies in digital-twin environments?</dd></div>
+          <div><dt>Researcher</dt><dd>Samuel Asamoah Tekyi · MSc Data Science Research</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="section shell">
+    <SectionHeading eyebrow="Research agenda" title="Questions I am exploring" intro="These are developing questions, not established conclusions or claims of completed frontier-AI research." />
+    <div class="question-grid">
+      <article><span>01</span><p>How can institutions develop effective governance mechanisms for increasingly capable AI systems?</p></article>
+      <article><span>02</span><p>How should governance processes change as AI systems become more autonomous and consequential?</p></article>
+      <article><span>03</span><p>How can technical controls and institutional controls interact to reduce AI risk?</p></article>
+      <article><span>04</span><p>How can data and machine learning support more adaptive operational decision-making?</p></article>
+      <article><span>05</span><p>How should concentration of AI capabilities and infrastructure be governed?</p></article>
+      <article><span>06</span><p>What mechanisms can prevent excessive concentration of AI power?</p></article>
+      <article><span>07</span><p>How can AI governance move beyond principles toward measurable operational controls?</p></article>
+      <article><span>08</span><p>What institutional capacity is needed to put responsible AI commitments into practice?</p></article>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="shell">
+      <SectionHeading eyebrow="Research roadmap" title="Current → developing → future" intro="An evolving trajectory: grounded in current work, open about what is still taking shape." />
+      <div class="roadmap">
+        <article><span class="roadmap-stage">Current</span><h3>Research and practice</h3><ul><li>Data science & machine learning</li><li>Digital twins & decision systems</li><li>AI governance frameworks</li><li>Operational data and dispatch</li></ul></article>
+        <article><span class="roadmap-stage">Developing</span><h3>Questions taking shape</h3><ul><li>Institutional AI governance</li><li>AI risk and responsible deployment</li><li>Data governance and socio-technical systems</li><li>Governance mechanisms and capacity</li></ul></article>
+        <article><span class="roadmap-stage">Future interests</span><h3>Directions to explore</h3><ul><li>Frontier AI governance</li><li>AI concentration and institutional power</li><li>Adaptive governance mechanisms</li><li>International governance of advanced AI</li></ul></article>
+      </div>
+    </div>
+  </section>
+  <section class="section shell">
+    <SectionHeading eyebrow="Scholarly record" title="Publications & research outputs" intro="The site is structured for papers, preprints, research notes, reports, software and datasets. No published publications have been verified in the supplied materials." />
+    <div class="publication-list">
+      {publications.map(({ id, data }) => <article class="publication-item"><div class="publication-mark">↗</div><div><span class="eyebrow">{data.type} · {data.status}</span><h3>{data.title}</h3><p>{data.authors.join(", ")}{data.year ? ` · ${data.year}` : ""}{data.venue ? ` · ${data.venue}` : ""}</p>{data.abstract && <p class="publication-abstract">{data.abstract}</p>}<a class="text-link" href={pathFor(`/publications/${id}/`)}>Output record <span aria-hidden="true">↗</span></a></div></article>)}
+      {!publications.length && <div class="empty-note"><span class="eyebrow">Research outputs</span><h3>No publications listed yet</h3><p>Publication records will appear here when the details and status are confirmed.</p></div>}
+    </div>
+    <p class="small-note">Research profile and outputs are not automatically synchronised with ORCID. <a href="https://orcid.org/0009-0007-7410-3618" target="_blank" rel="me noopener noreferrer">View ORCID ↗</a></p>
+  </section>
+  <section class="closing-cta"><div class="shell cta-inner"><div><span class="eyebrow">Research & collaboration</span><h2>Work in a related area?</h2></div><a class="button button-light" href={pathFor("/collaboration/")}>Start a conversation <span aria-hidden="true">↗</span></a></div></section>
+</BaseLayout>
